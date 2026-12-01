@@ -1,3 +1,64 @@
+<?php
+$page_title = 'Sherwood Scout Tree Recycling 2027 | Tree Pickup & Drop-Off';
+$page_description = 'Sherwood Scouts recycle Christmas trees Jan 1-3 and 9-10, 2027, 12-4 PM. Drop off near Hobby Lobby or pre-order a home pickup. $10 suggested donation.';
+$page_canonical = 'https://sherwood116.com/tree_recycling/index.html';
+
+$tree_dates = array('2027-01-01', '2027-01-02', '2027-01-03', '2027-01-09', '2027-01-10');
+$tree_events = array();
+foreach ($tree_dates as $d) {
+	$tree_events[] = array(
+		'@type' => 'Event',
+		'name' => 'Sherwood Scouts Christmas Tree Recycling',
+		'description' => 'Drop off your Christmas tree, or pre-order a pickup at your home. Sherwood Scouts BSA troops recycle the trees. $10 suggested donation per tree.',
+		'startDate' => $d . 'T12:00:00-08:00',
+		'endDate' => $d . 'T16:00:00-08:00',
+		'eventStatus' => 'https://schema.org/EventScheduled',
+		'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
+		'location' => array(
+			'@type' => 'Place',
+			'name' => 'Sherwood Market Center parking lot (near Hobby Lobby)',
+			'address' => array(
+				'@type' => 'PostalAddress',
+				'streetAddress' => 'SW Tualatin-Sherwood Rd and Pacific Hwy W',
+				'addressLocality' => 'Sherwood',
+				'addressRegion' => 'OR',
+				'postalCode' => '97140',
+				'addressCountry' => 'US',
+			),
+		),
+		'offers' => array(
+			'@type' => 'Offer',
+			'price' => '10',
+			'priceCurrency' => 'USD',
+			'url' => 'https://www.sherwoodtroop224.com/tree-recycling',
+			'availability' => 'https://schema.org/InStock',
+		),
+		'organizer' => array(
+			'@type' => 'Organization',
+			'name' => 'Scouts BSA Troops of Sherwood, Oregon',
+			'url' => 'https://sherwood116.com/',
+		),
+	);
+}
+$tree_faq = array(
+	array('When is Sherwood tree recycling?', 'January 1, 2, 3, 9 and 10, 2027, from 12:00 PM to 4:00 PM each day.'),
+	array('Where do I drop off my Christmas tree in Sherwood?', 'Bring your tree to the Sherwood Market Center parking lot, near Hobby Lobby, at the corner of SW Tualatin-Sherwood Road and Pacific Highway W (99W).'),
+	array('How much does it cost?', 'We suggest a $10 donation per tree. All money supports Sherwood Scouts.'),
+	array('Can the Scouts pick up my tree?', 'Yes. Pre-order a pickup online and Scouts will come to your home in Sherwood to get your tree.'),
+	array('Do you take flocked or artificial trees?', 'No. Flocked and artificial trees cannot be recycled. You can still make a donation to support the Scouts.'),
+	array('Who do I contact with questions?', 'Leave a voice mail at 503-610-3580 or send an email to info@sherwoodtroop224.com.'),
+);
+$faq_ld = array('@type' => 'FAQPage', 'mainEntity' => array());
+foreach ($tree_faq as $qa) {
+	$faq_ld['mainEntity'][] = array(
+		'@type' => 'Question',
+		'name' => $qa[0],
+		'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]),
+	);
+}
+$ld = array('@context' => 'https://schema.org', '@graph' => array_merge($tree_events, array($faq_ld)));
+$page_extra_head = '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES) . '</script>';
+?>
 <!DOCTYPE html>
 <html lang="en">
 	<head>
@@ -11,25 +72,48 @@
 					<section>
 						<article>
 							<header>
-								<h1>Tree Recycling</h1>
+								<h1>Sherwood Scout Tree Recycling</h1>
 							</header>
-							<p></p>
-							<p>To schedule a tree to be picked up, please use the link below:</p>
-							<p></p>
-							<p style="padding-left: 40px;"><span style="font-size:20px;"><a click="" dial="" href="https://www.sherwoodtroop224.com/christmas-tree-recycling" title="Click to Schedule" to=""><span style="color:#FF0000;"><strong>Schedule a Tree Pick Up</strong></span></a></span></p>
-							<p></p>
-							<p>You can call and leave a message with any questions by using the number below:</p>
-							<p></p>
-							<p style="padding-left: 40px;"><a href="tel:503-610-3580" title="Click to Dial"><strong>+1-503-610-3580</strong></a></p>
-							<p></p>
-							<p>To drop off your tree, please go to the Kohl&#39;s parking lot in Sherwood from 12 to 4 PM.</p>
-							<p></p>
-							<p style="padding-left: 40px;"><strong><a href="https://goo.gl/maps/bKDkqhqx2NoavPrz8" title="Click to Navigate">Kohl&#39;s</a></strong></p>
-							<p style="padding-left: 40px;">16685 SW 12th Street</p>
-							<p style="padding-left: 40px;">Sherwood, OR 97140</p>
-							<p></p>
-							<p>The tree recycling pick up and drop off season is typically the first two full weekends of the new year. See the calendar below to confirm dates for January.</p>
-							<p></p>
+							<p>The Scouts BSA troops of Sherwood, Oregon, recycle Christmas trees every January. Schedule a pickup at your home, or drop off your tree yourself. A <strong>$10 donation per tree</strong> is suggested. Every dollar helps local Scouts go camping, earn merit badges and learn to lead.</p>
+
+							<p style="padding-left: 40px;"><span style="font-size:20px;"><a href="https://www.sherwoodtroop224.com/tree-recycling" title="Pre-order a tree pickup"><span style="color:#FF0000;"><strong>Schedule a Tree Pickup</strong></span></a></span></p>
+
+							<h2>2027 Tree Recycling Dates</h2>
+							<p>We take trees and pickup orders from <strong>12:00 PM to 4:00 PM</strong> on these days:</p>
+							<ul>
+								<li>Friday, January 1, 2027</li>
+								<li>Saturday, January 2, 2027</li>
+								<li>Sunday, January 3, 2027</li>
+								<li>Saturday, January 9, 2027</li>
+								<li>Sunday, January 10, 2027</li>
+							</ul>
+
+							<h2>Christmas Tree Drop-Off in Sherwood</h2>
+							<p>Bring your tree to the <strong>Sherwood Market Center parking lot</strong>, near Hobby Lobby.</p>
+							<p style="padding-left: 40px;"><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Hobby+Lobby+Sherwood+OR" title="Open the map">Sherwood Market Center</a></strong><br />
+							SW Tualatin-Sherwood Road and Pacific Highway W (99W)<br />
+							Sherwood, OR 97140</p>
+							<p>Drop-off is open to everyone, including neighbors from Tualatin, King City, Tigard, Wilsonville and Newberg.</p>
+
+							<h2>Tree Pickup at Your Home</h2>
+							<p>Pre-order a pickup online and Scouts will come to your home in Sherwood. Our Scouts remove the limbs and get each tree ready for recycling, so your tree gets a second life and stays out of the landfill.</p>
+							<p>Before pickup or drop-off, take off all lights, ornaments, tinsel and the tree stand.</p>
+
+							<h2>Flocked or Artificial Tree?</h2>
+							<p>We cannot recycle flocked or artificial trees. You can still support Sherwood Scouts with a donation on the <a href="https://www.sherwoodtroop224.com/tree-recycling">tree recycling order page</a>.</p>
+
+							<h2>Questions</h2>
+							<p>Leave a voice mail at <a href="tel:+15036103580" title="Click to Dial"><strong>503-610-3580</strong></a> or send an email to <a href="mailto:info@sherwoodtroop224.com">info@sherwoodtroop224.com</a>.</p>
+							<p>Follow <a href="https://facebook.com/SherwoodBSATreeRecycle">Sherwood BSA Tree Recycle on Facebook</a> for updates.</p>
+
+							<h2>Tree Recycling FAQ</h2>
+							<?php foreach ($tree_faq as $qa) { ?>
+							<h3><?php echo htmlspecialchars($qa[0]); ?></h3>
+							<p><?php echo htmlspecialchars($qa[1]); ?></p>
+							<?php } ?>
+
+							<h2>Who We Are</h2>
+							<p>Tree recycling is a fundraiser for the Scouts of Sherwood: <a href="https://sherwood116.com/">Troop 116</a>, <a href="https://sherwood5116.com/tree-recycling/">Troop 5116</a> and <a href="https://www.sherwoodtroop224.com/tree-recycling">Troop 224</a>. Thank you for supporting Scouting in Sherwood.</p>
 						</article>
 					</section>
 				</div>
