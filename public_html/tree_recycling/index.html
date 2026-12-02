@@ -30,7 +30,7 @@ foreach ($tree_dates as $d) {
 			'@type' => 'Offer',
 			'price' => '10',
 			'priceCurrency' => 'USD',
-			'url' => 'https://www.sherwoodtroop224.com/tree-recycling',
+			'url' => 'https://sherwoodtroop224.com/tree-recycling#Schedule-Tree-Pickups',
 			'availability' => 'https://schema.org/InStock',
 		),
 		'organizer' => array(
@@ -46,7 +46,7 @@ $tree_faq = array(
 	array('How much does it cost?', 'We suggest a $10 donation per tree. All money supports Sherwood Scouts.'),
 	array('Can the Scouts pick up my tree?', 'Yes. Pre-order a pickup online and Scouts will come to your home in Sherwood to get your tree.'),
 	array('Do you take flocked or artificial trees?', 'No. Flocked and artificial trees cannot be recycled. You can still make a donation to support the Scouts.'),
-	array('Who do I contact with questions?', 'Leave a voice mail at 503-610-3580 or send an email to info@sherwoodtroop224.com.'),
+	array('Who do I contact with questions?', 'Leave a voice mail at 503-610-3580 or send an email to sherwoodscouts@gmail.com.'),
 );
 $faq_ld = array('@type' => 'FAQPage', 'mainEntity' => array());
 foreach ($tree_faq as $qa) {
@@ -76,7 +76,7 @@ $page_extra_head = '<script type="application/ld+json">' . json_encode($ld, JSON
 							</header>
 							<p>The Scouts BSA troops of Sherwood, Oregon, recycle Christmas trees every January. Schedule a pickup at your home, or drop off your tree yourself. A <strong>$10 donation per tree</strong> is suggested. Every dollar helps local Scouts go camping, earn merit badges and learn to lead.</p>
 
-							<p style="padding-left: 40px;"><span style="font-size:20px;"><a href="https://www.sherwoodtroop224.com/tree-recycling" title="Pre-order a tree pickup"><span style="color:#FF0000;"><strong>Schedule a Tree Pickup</strong></span></a></span></p>
+							<p style="padding-left: 40px;"><span style="font-size:20px;"><a href="https://sherwoodtroop224.com/tree-recycling#Schedule-Tree-Pickups" title="Pre-order a tree pickup"><span style="color:#FF0000;"><strong>Schedule a Tree Pickup</strong></span></a></span></p>
 
 							<h2>2027 Tree Recycling Dates</h2>
 							<p>We take trees and pickup orders from <strong>12:00 PM to 4:00 PM</strong> on these days:</p>
@@ -100,11 +100,11 @@ $page_extra_head = '<script type="application/ld+json">' . json_encode($ld, JSON
 							<p>Before pickup or drop-off, take off all lights, ornaments, tinsel and the tree stand.</p>
 
 							<h2>Flocked or Artificial Tree?</h2>
-							<p>We cannot recycle flocked or artificial trees. You can still support Sherwood Scouts with a donation on the <a href="https://www.sherwoodtroop224.com/tree-recycling">tree recycling order page</a>.</p>
+							<p>We cannot recycle flocked or artificial trees. You can still support Sherwood Scouts with a <a href="https://sherwoodtroop224.com/tree-recycling#Donations-Only">donation</a>.</p>
 
 							<h2>Questions</h2>
-							<p>Leave a voice mail at <a href="tel:+15036103580" title="Click to Dial"><strong>503-610-3580</strong></a> or send an email to <a href="mailto:info@sherwoodtroop224.com">info@sherwoodtroop224.com</a>.</p>
-							<p>Follow <a href="https://facebook.com/SherwoodBSATreeRecycle">Sherwood BSA Tree Recycle on Facebook</a> for updates.</p>
+							<p>Leave a voice mail at <a href="tel:+15036103580" title="Click to Dial"><strong>503-610-3580</strong></a> or send an email to <a href="mailto:sherwoodscouts@gmail.com">sherwoodscouts@gmail.com</a>.</p>
+							<p>Follow <a href="https://facebook.com/SherwoodBSATreeRecycle">Sherwood BSA Tree Recycle on Facebook</a> for updates. All tree recycling links are on <a href="https://linktr.ee/sherwood_tree_recycling">our Linktree</a>.</p>
 
 							<h2>Tree Recycling FAQ</h2>
 							<?php foreach ($tree_faq as $qa) { ?>
@@ -113,7 +113,7 @@ $page_extra_head = '<script type="application/ld+json">' . json_encode($ld, JSON
 							<?php } ?>
 
 							<h2>Who We Are</h2>
-							<p>Tree recycling is a fundraiser for the Scouts of Sherwood: <a href="https://sherwood116.com/">Troop 116</a>, <a href="https://sherwood5116.com/tree-recycling/">Troop 5116</a> and <a href="https://www.sherwoodtroop224.com/tree-recycling">Troop 224</a>. Thank you for supporting Scouting in Sherwood.</p>
+							<p>Tree recycling is a fundraiser for the Scouts of Sherwood: <a href="https://sherwood116.com/">Troop 116</a>, <a href="https://sherwood5116.com/tree-recycling/">Troop 5116</a> and Troop 224. Thank you for supporting Scouting in Sherwood.</p>
 						</article>
 					</section>
 				</div>
