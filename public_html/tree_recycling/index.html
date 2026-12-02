@@ -30,7 +30,7 @@ foreach ($tree_dates as $d) {
 			'@type' => 'Offer',
 			'price' => '10',
 			'priceCurrency' => 'USD',
-			'url' => 'https://sherwoodtroop224.com/tree-recycling#Schedule-Tree-Pickups',
+			'url' => 'https://sherwood116.com/tree_recycling/index.html#schedule-pickup',
 			'availability' => 'https://schema.org/InStock',
 		),
 		'organizer' => array(
@@ -76,7 +76,7 @@ $page_extra_head = '<script type="application/ld+json">' . json_encode($ld, JSON
 							</header>
 							<p>The Scouts BSA troops of Sherwood, Oregon, recycle Christmas trees every January. Schedule a pickup at your home, or drop off your tree yourself. A <strong>$10 donation per tree</strong> is suggested. Every dollar helps local Scouts go camping, earn merit badges and learn to lead.</p>
 
-							<p style="padding-left: 40px;"><span style="font-size:20px;"><a href="https://sherwoodtroop224.com/tree-recycling#Schedule-Tree-Pickups" title="Pre-order a tree pickup" target="_blank" rel="noopener"><span style="color:#FF0000;"><strong>Schedule a Tree Pickup</strong></span></a></span></p>
+							<p style="padding-left: 40px;"><span style="font-size:20px;"><a href="#schedule-pickup" title="Pre-order a tree pickup"><span style="color:#FF0000;"><strong>Schedule a Tree Pickup</strong></span></a></span></p>
 
 							<h2>2027 Tree Recycling Dates</h2>
 							<p>We take trees and pickup orders from <strong>12:00 PM to 4:00 PM</strong> on these days:</p>
@@ -88,6 +88,15 @@ $page_extra_head = '<script type="application/ld+json">' . json_encode($ld, JSON
 								<li>Sunday, January 10, 2027</li>
 							</ul>
 
+							<h2 id="schedule-pickup">Schedule a Tree Pickup</h2>
+							<p>Pre-order your pickup here. Scouts come to your home in Sherwood on the dates above.</p>
+							<div data-zeffy-embed data-form-url="/embed/ticketing/sherwood-scouts-bsa-tree-recycling"></div>
+							<div data-zeffy-embed-fallback style="display:none;">
+							  <div style="position:relative;overflow:hidden;height:450px;width:100%;padding-top:450px;"><iframe title="Tree pickup order form powered by Zeffy" style="position: absolute; border: 0; top:0;left:0;bottom:0;right:0;width:100%;height:100%" data-zeffy-embed-src="https://www.zeffy.com/embed/ticketing/sherwood-scouts-bsa-tree-recycling" allowpaymentrequest allowtransparency="true"></iframe></div>
+							</div>
+							<script src="https://www.zeffy.com/embed/v2/zeffy-embed.js" onerror="document.querySelectorAll('[data-zeffy-embed-fallback]').forEach(function(el){el.style.display='block';el.querySelectorAll('iframe[data-zeffy-embed-src]').forEach(function(f){f.src=f.getAttribute('data-zeffy-embed-src');});});"></script>
+							<p>If the form does not load, <a href="https://sherwoodtroop224.com/tree-recycling#Schedule-Tree-Pickups" target="_blank" rel="noopener">open the order form in a new tab</a> or use <a href="https://linktr.ee/sherwood_tree_recycling" target="_blank" rel="noopener">our Linktree</a>.</p>
+
 							<h2>Christmas Tree Drop-Off in Sherwood</h2>
 							<p>Bring your tree to the <strong>Sherwood Market Center parking lot</strong>, near Hobby Lobby.</p>
 							<p style="padding-left: 40px;"><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Hobby+Lobby+Sherwood+OR" title="Open the map" target="_blank" rel="noopener">Sherwood Market Center</a></strong><br />
@@ -96,7 +105,7 @@ $page_extra_head = '<script type="application/ld+json">' . json_encode($ld, JSON
 							<p>Drop-off is open to everyone, including neighbors from Tualatin, King City, Tigard, Wilsonville and Newberg.</p>
 
 							<h2>Tree Pickup at Your Home</h2>
-							<p>Pre-order a pickup online and Scouts will come to your home in Sherwood. Our Scouts remove the limbs and get each tree ready for recycling, so your tree gets a second life and stays out of the landfill.</p>
+							<p><a href="#schedule-pickup">Pre-order a pickup</a> and Scouts will come to your home in Sherwood. Our Scouts remove the limbs and get each tree ready for recycling, so your tree gets a second life and stays out of the landfill.</p>
 							<p>Before pickup or drop-off, take off all lights, ornaments, tinsel and the tree stand.</p>
 
 							<h2>Flocked or Artificial Tree?</h2>
