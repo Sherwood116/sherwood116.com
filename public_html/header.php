@@ -26,27 +26,27 @@
 				<li><a href="/documents/index.html">Documents</a></li>
 				<li><a href="/forms/index.html">Forms</a></li>
 				<li><a href="/honor_role.html">Troop Honor Role</a></li>
-				<li><a href="http://troopmasterweb.com/sherwood116">TroopMaster</a></li>
-		        <li><a href="https://www.facebook.com/people/Sherwood-Troop-116/100085683498178/">Facebook</a></li>
+				<li><a href="http://troopmasterweb.com/sherwood116" target="_blank" rel="noopener">TroopMaster</a></li>
+		        <li><a href="https://www.facebook.com/people/Sherwood-Troop-116/100085683498178/" target="_blank" rel="noopener">Facebook</a></li>
 		        <li><a href="http://sherwood116.com/index.html">Instagram</a></li>
 		        <li><a href="/spring_into_scouting.html">Spring into Scouting</a></li>
 			</ul>
 			</li>
 			<li><a>Partner Links</a>
 			<ul>
-				<li><a href="https://sherwoodrotary.org/ServiceAboveSelf/home/">Sherwood Rotary</a></li>
-				<li><a href="https://cedarcreeksherwood.org/">Cedar Creek Church</a></li>
-				<li><a href="https://www.boyscouttrail.com/">Boy Scout Trail</a></li>
-				<li><a href="http://usscouts.org/">U.S. Scouts</a></li>
+				<li><a href="https://sherwoodrotary.org/ServiceAboveSelf/home/" target="_blank" rel="noopener">Sherwood Rotary</a></li>
+				<li><a href="https://cedarcreeksherwood.org/" target="_blank" rel="noopener">Cedar Creek Church</a></li>
+				<li><a href="https://www.boyscouttrail.com/" target="_blank" rel="noopener">Boy Scout Trail</a></li>
+				<li><a href="http://usscouts.org/" target="_blank" rel="noopener">U.S. Scouts</a></li>
 			</ul>
 			</li>
 			<li><a>Scouts BSA Links</a>
 			<ul>
-				<li><a href="http://scouting.org">Scouting.org</a></li>
-				<li><a href="http://www.scouting.org/Training/youthprotection.aspx">Youth Protection</a></li>
-				<li><a href="http://my.scouting.org">MyScouting.org</a></li>
-				<li><a href="http://www.scouting.org/scoutsource/Media/forms.aspx">Scouting Forms</a></li>
-				<li><a href="http://BeAScout.org">BeAScout.org</a></li>
+				<li><a href="http://scouting.org" target="_blank" rel="noopener">Scouting.org</a></li>
+				<li><a href="http://www.scouting.org/Training/youthprotection.aspx" target="_blank" rel="noopener">Youth Protection</a></li>
+				<li><a href="http://my.scouting.org" target="_blank" rel="noopener">MyScouting.org</a></li>
+				<li><a href="http://www.scouting.org/scoutsource/Media/forms.aspx" target="_blank" rel="noopener">Scouting Forms</a></li>
+				<li><a href="http://BeAScout.org" target="_blank" rel="noopener">BeAScout.org</a></li>
 			</ul>
 			</li>
 		</ul>
