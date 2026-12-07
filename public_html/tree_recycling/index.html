@@ -1,28 +1,35 @@
 <?php
+// Season facts (dates, hours, site, links) come from facts.json next to this page.
+date_default_timezone_set('America/Los_Angeles');
+$f = json_decode(file_get_contents(__DIR__ . '/facts.json'), true);
+function h($s) { return htmlspecialchars($s); }
+$site_lot = $f['site_place'] . ' parking lot';
+$site_near = 'near ' . $f['site_landmark'];
+
 $page_title = 'Sherwood Christmas Tree Recycling | Scout Pickup & Drop-Off';
-$page_description = 'Sherwood Scouts recycle Christmas trees Jan 1-3 and 9-10, 2027, 12-4 PM. Drop off near Hobby Lobby or pre-order a home pickup. $10 suggested donation.';
+$page_description = 'Sherwood Scouts recycle Christmas trees ' . $f['dates_short'] . ', ' . $f['hours_short']
+	. '. Drop off ' . $site_near . ' or pre-order a home pickup. $' . $f['donation'] . ' suggested donation.';
 $page_canonical = 'https://sherwood116.com/tree_recycling/index.html';
 
-$tree_dates = array('2027-01-01', '2027-01-02', '2027-01-03', '2027-01-09', '2027-01-10');
 $tree_events = array();
-foreach ($tree_dates as $d) {
+foreach ($f['dates'] as $d) {
 	$tree_events[] = array(
 		'@type' => 'Event',
 		'name' => 'Sherwood Scouts Christmas Tree Recycling',
-		'description' => 'Drop off your Christmas tree, or pre-order a pickup at your home. Sherwood Scouts BSA troops recycle the trees. $10 suggested donation per tree.',
-		'startDate' => $d . 'T12:00:00-08:00',
-		'endDate' => $d . 'T16:00:00-08:00',
+		'description' => 'Drop off your Christmas tree, or pre-order a pickup at your home. Sherwood Scouts BSA troops recycle the trees. $' . $f['donation'] . ' suggested donation per tree.',
+		'startDate' => $d . 'T' . $f['open_time'] . ':00' . $f['utc_offset'],
+		'endDate' => $d . 'T' . $f['close_time'] . ':00' . $f['utc_offset'],
 		'eventStatus' => 'https://schema.org/EventScheduled',
 		'eventAttendanceMode' => 'https://schema.org/OfflineEventAttendanceMode',
 		'location' => array(
 			'@type' => 'Place',
-			'name' => 'Sherwood Market Center parking lot (near Hobby Lobby)',
+			'name' => $site_lot . ' (' . $site_near . ')',
 			'address' => array(
 				'@type' => 'PostalAddress',
-				'streetAddress' => 'SW Tualatin-Sherwood Rd and Pacific Hwy W',
-				'addressLocality' => 'Sherwood',
-				'addressRegion' => 'OR',
-				'postalCode' => '97140',
+				'streetAddress' => $f['site_street'],
+				'addressLocality' => $f['site_city'],
+				'addressRegion' => $f['site_region'],
+				'postalCode' => $f['site_zip'],
 				'addressCountry' => 'US',
 			),
 		),
@@ -37,8 +44,8 @@ foreach ($tree_dates as $d) {
 		),
 		'offers' => array(
 			'@type' => 'Offer',
-			'validFrom' => '2026-12-01T00:00:00-08:00',
-			'price' => '10',
+			'validFrom' => $f['offers_valid_from'],
+			'price' => $f['donation'],
 			'priceCurrency' => 'USD',
 			'url' => 'https://sherwood116.com/tree_recycling/index.html#schedule-pickup',
 			'availability' => 'https://schema.org/InStock',
@@ -51,12 +58,12 @@ foreach ($tree_dates as $d) {
 	);
 }
 $tree_faq = array(
-	array('When is Sherwood Christmas tree recycling?', 'January 1, 2, 3, 9 and 10, 2027, from 12:00 PM to 4:00 PM each day.'),
-	array('Where do I drop off my Christmas tree in Sherwood?', 'Bring your tree to the Sherwood Market Center parking lot, near Hobby Lobby, at the corner of SW Tualatin-Sherwood Road and Pacific Highway W (99W).'),
-	array('How much does it cost?', 'We suggest a $10 donation per tree. All money supports Sherwood Scouts.'),
+	array('When is Sherwood Christmas tree recycling?', $f['dates_text'] . ', from ' . $f['hours_text'] . ' each day.'),
+	array('Where do I drop off my Christmas tree in Sherwood?', 'Bring your tree to the ' . $site_lot . ', ' . $site_near . ', at the corner of ' . $f['site_street_long'] . '.'),
+	array('How much does it cost?', 'We suggest a $' . $f['donation'] . ' donation per tree. All money supports Sherwood Scouts.'),
 	array('Do the Boy Scouts pick up Christmas trees?', 'Yes. Scouts BSA, once called the Boy Scouts, pick up Christmas trees at homes in Sherwood. Pre-order a pickup online and Scouts will come to get your tree.'),
 	array('Do you take flocked or artificial trees?', 'No. Flocked and artificial trees cannot be recycled. You can still make a donation to support the Scouts.'),
-	array('Who do I contact with questions?', 'Leave a voice mail at 503-610-3580 or send an email to sherwoodscouts@gmail.com.'),
+	array('Who do I contact with questions?', 'Leave a voice mail at ' . $f['phone'] . ' or send an email to ' . $f['email'] . '.'),
 );
 $faq_ld = array('@type' => 'FAQPage', 'mainEntity' => array());
 foreach ($tree_faq as $qa) {
@@ -70,7 +77,7 @@ $ld = array('@context' => 'https://schema.org', '@graph' => array_merge($tree_ev
 $page_extra_head = '<meta property="og:image" content="https://sherwood116.com/images/tree-recycling-og.png" />' . "\n"
 	. '<meta property="og:image:width" content="1200" />' . "\n"
 	. '<meta property="og:image:height" content="630" />' . "\n"
-	. '<meta property="og:image:alt" content="Sherwood Scout Christmas Tree Recycling, January 1-3 and 9-10, 2027" />' . "\n"
+	. '<meta property="og:image:alt" content="Sherwood Scout Christmas Tree Recycling, ' . h($f['dates_medium']) . '" />' . "\n"
 	. '<meta name="twitter:card" content="summary_large_image" />' . "\n"
 	. '<script type="application/ld+json">' . json_encode($ld, JSON_UNESCAPED_SLASHES) . '</script>';
 ?>
@@ -89,34 +96,32 @@ $page_extra_head = '<meta property="og:image" content="https://sherwood116.com/i
 							<header>
 								<h1>Sherwood Scout Christmas Tree Recycling</h1>
 							</header>
-							<p>The Scouts BSA troops of Sherwood, Oregon, run Christmas tree recycling every January. Schedule a pickup at your home, or drop off your tree yourself. A <strong>$10 donation per tree</strong> is suggested. Every dollar helps local Scouts go camping, earn merit badges and learn to lead.</p>
+							<p>The Scouts BSA troops of Sherwood, Oregon, run Christmas tree recycling every January. Schedule a pickup at your home, or drop off your tree yourself. A <strong>$<?php echo h($f['donation']); ?> donation per tree</strong> is suggested. Every dollar helps local Scouts go camping, earn merit badges and learn to lead.</p>
 
 							<p style="padding-left: 40px;"><span style="font-size:20px;"><a href="#schedule-pickup" title="Pre-order a tree pickup"><span style="color:#FF0000;"><strong>Schedule a Tree Pickup</strong></span></a></span></p>
 
-							<h2>2027 Tree Recycling Dates</h2>
-							<p>We take trees and pickup orders from <strong>12:00 PM to 4:00 PM</strong> on these days:</p>
+							<h2><?php echo h($f['season_year']); ?> Tree Recycling Dates</h2>
+							<p>We take trees and pickup orders from <strong><?php echo h($f['hours_text']); ?></strong> on these days:</p>
 							<ul>
-								<li>Friday, January 1, 2027</li>
-								<li>Saturday, January 2, 2027</li>
-								<li>Sunday, January 3, 2027</li>
-								<li>Saturday, January 9, 2027</li>
-								<li>Sunday, January 10, 2027</li>
+								<?php foreach ($f['dates'] as $d) { ?>
+								<li><?php echo date('l, F j, Y', strtotime($d)); ?></li>
+								<?php } ?>
 							</ul>
 
 							<h2 id="schedule-pickup">Schedule a Tree Pickup</h2>
 							<p>Pre-order your pickup here. Scouts come to your home in Sherwood on the dates above.</p>
-							<div data-zeffy-embed data-form-url="/embed/ticketing/sherwood-scouts-bsa-tree-recycling" data-min-height="778" style="min-height:778px;"></div>
+							<div data-zeffy-embed data-form-url="/embed/ticketing/<?php echo h($f['zeffy_form']); ?>" data-min-height="<?php echo h($f['zeffy_min_height']); ?>" style="min-height:<?php echo h($f['zeffy_min_height']); ?>px;"></div>
 							<div data-zeffy-embed-fallback style="display:none;">
-							  <div style="position:relative;overflow:hidden;height:450px;width:100%;padding-top:450px;"><iframe title="Tree pickup order form powered by Zeffy" style="position: absolute; border: 0; top:0;left:0;bottom:0;right:0;width:100%;height:100%" data-zeffy-embed-src="https://www.zeffy.com/embed/ticketing/sherwood-scouts-bsa-tree-recycling" allowpaymentrequest allowtransparency="true"></iframe></div>
+							  <div style="position:relative;overflow:hidden;height:450px;width:100%;padding-top:450px;"><iframe title="Tree pickup order form powered by Zeffy" style="position: absolute; border: 0; top:0;left:0;bottom:0;right:0;width:100%;height:100%" data-zeffy-embed-src="https://www.zeffy.com/embed/ticketing/<?php echo h($f['zeffy_form']); ?>" allowpaymentrequest allowtransparency="true"></iframe></div>
 							</div>
 							<script src="https://www.zeffy.com/embed/v2/zeffy-embed.js" onerror="document.querySelectorAll('[data-zeffy-embed-fallback]').forEach(function(el){el.style.display='block';el.querySelectorAll('iframe[data-zeffy-embed-src]').forEach(function(f){f.src=f.getAttribute('data-zeffy-embed-src');});});"></script>
-							<p>If the form does not load, <a href="https://sherwoodtroop224.com/tree-recycling#Schedule-Tree-Pickups" target="_blank" rel="noopener">open the order form in a new tab</a> or use <a href="https://linktr.ee/sherwood_tree_recycling" target="_blank" rel="noopener">our Linktree</a>.</p>
+							<p>If the form does not load, <a href="<?php echo h($f['pickup_url']); ?>" target="_blank" rel="noopener">open the order form in a new tab</a> or use <a href="<?php echo h($f['linktree_url']); ?>" target="_blank" rel="noopener">our Linktree</a>.</p>
 
 							<h2>Christmas Tree Drop-Off in Sherwood</h2>
-							<p>Bring your tree to the <strong>Sherwood Market Center parking lot</strong>, near Hobby Lobby.</p>
-							<p style="padding-left: 40px;"><strong><a href="https://www.google.com/maps/search/?api=1&amp;query=Hobby+Lobby+Sherwood+OR" title="Open the map" target="_blank" rel="noopener">Sherwood Market Center</a></strong><br />
-							SW Tualatin-Sherwood Road and Pacific Highway W (99W)<br />
-							Sherwood, OR 97140</p>
+							<p>Bring your tree to the <strong><?php echo h($site_lot); ?></strong>, <?php echo h($site_near); ?>.</p>
+							<p style="padding-left: 40px;"><strong><a href="<?php echo h($f['map_url']); ?>" title="Open the map" target="_blank" rel="noopener"><?php echo h($f['site_place']); ?></a></strong><br />
+							<?php echo h($f['site_street_long']); ?><br />
+							<?php echo h($f['site_city'] . ', ' . $f['site_region'] . ' ' . $f['site_zip']); ?></p>
 							<p>Drop-off is open to everyone, including neighbors from Tualatin, King City, Tigard, Wilsonville and Newberg.</p>
 
 							<h2>Christmas Tree Pickup in Sherwood</h2>
@@ -124,11 +129,11 @@ $page_extra_head = '<meta property="og:image" content="https://sherwood116.com/i
 							<p>Before pickup or drop-off, take off all lights, ornaments, tinsel and the tree stand.</p>
 
 							<h2>Flocked or Artificial Tree?</h2>
-							<p>We cannot recycle flocked or artificial trees. You can still support Sherwood Scouts with a <a href="https://sherwoodtroop224.com/tree-recycling#Donations-Only" target="_blank" rel="noopener">donation</a>.</p>
+							<p>We cannot recycle flocked or artificial trees. You can still support Sherwood Scouts with a <a href="<?php echo h($f['donate_url']); ?>" target="_blank" rel="noopener">donation</a>.</p>
 
 							<h2>Questions</h2>
-							<p>Leave a voice mail at <a href="tel:+15036103580" title="Click to Dial"><strong>503-610-3580</strong></a> or send an email to <a href="mailto:sherwoodscouts@gmail.com">sherwoodscouts@gmail.com</a>.</p>
-							<p>Follow <a href="https://facebook.com/SherwoodBSATreeRecycle" target="_blank" rel="noopener">Sherwood BSA Tree Recycle on Facebook</a> for updates. All tree recycling links are on <a href="https://linktr.ee/sherwood_tree_recycling" target="_blank" rel="noopener">our Linktree</a>.</p>
+							<p>Leave a voice mail at <a href="tel:+1<?php echo h(str_replace('-', '', $f['phone'])); ?>" title="Click to Dial"><strong><?php echo h($f['phone']); ?></strong></a> or send an email to <a href="mailto:<?php echo h($f['email']); ?>"><?php echo h($f['email']); ?></a>.</p>
+							<p>Follow <a href="<?php echo h($f['facebook_url']); ?>" target="_blank" rel="noopener">Sherwood BSA Tree Recycle on Facebook</a> for updates. All tree recycling links are on <a href="<?php echo h($f['linktree_url']); ?>" target="_blank" rel="noopener">our Linktree</a>.</p>
 
 							<h2>Sherwood Scout Tree Recycling FAQ</h2>
 							<?php foreach ($tree_faq as $qa) { ?>
