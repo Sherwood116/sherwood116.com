@@ -21,6 +21,8 @@
 services:
   php:
     image: php:7.2-apache
+    # The live host uses mod_rewrite in .htaccess; this image ships with it off.
+    command: sh -c "a2enmod rewrite && apache2-foreground"
     # stdin_open: true
     # tty: true
     ports:

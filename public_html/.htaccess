@@ -1,0 +1,26 @@
+
+RewriteEngine on
+
+#Make the WWW and the Sherwood redirect to /index.html
+RewriteCond %{HTTP_HOST} ^sherwood116.com/$ [OR]
+RewriteCond %{HTTP_HOST} ^www.sherwood116.com/$
+RewriteRule (.*) "http://www.sherwood116.com/$1" [R=301,L]
+
+#Strip off old directory from web searches and redirect to /index.html
+Redirect /nextgen3 http://www.sherwood116.com
+
+#Custom error pages
+#ErrorDocument 404 /404.html
+#ErrorDocument 403 /403.html
+AddHandler application/x-httpd-ea-php74 .html
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php74” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php74 .php .php7 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+# Send other spellings of the tree recycling URL to the real page.
+RedirectMatch 301 ^/tree-recycling/?$ /tree_recycling/index.html
+RedirectMatch 301 ^/tree_recycling/?$ /tree_recycling/index.html

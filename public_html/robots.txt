@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://sherwood116.com/sitemap.xml

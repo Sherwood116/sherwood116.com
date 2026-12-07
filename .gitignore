@@ -473,3 +473,5 @@ composer.lock
 *.sass.map
 *.scss.map
 ._*
+.ftp.env
+live-backup-*/
