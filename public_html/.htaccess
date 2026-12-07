@@ -1,13 +1,16 @@
 
 RewriteEngine on
 
-#Make the WWW and the Sherwood redirect to /index.html
-RewriteCond %{HTTP_HOST} ^sherwood116.com/$ [OR]
-RewriteCond %{HTTP_HOST} ^www.sherwood116.com/$
-RewriteRule (.*) "http://www.sherwood116.com/$1" [R=301,L]
+# Send http:// and www. requests to https://sherwood116.com with a 301.
+# /.well-known/ is left alone because the host renews its SSL certificate there.
+RewriteCond %{HTTP_HOST} ^(www\.)?sherwood116\.com$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://sherwood116.com/$1 [R=301,L]
 
 #Strip off old directory from web searches and redirect to /index.html
-Redirect /nextgen3 http://www.sherwood116.com
+Redirect /nextgen3 https://sherwood116.com/
 
 #Custom error pages
 #ErrorDocument 404 /404.html
