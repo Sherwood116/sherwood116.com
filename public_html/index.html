@@ -7,6 +7,18 @@
 		<?php  include('header.php') ?>
 
 		<div id="wrapper">
+			<?php
+			// Seasonal tree recycling banner; hides itself after banner_until in tree_recycling/facts.json.
+			date_default_timezone_set('America/Los_Angeles');
+			$tr = json_decode(@file_get_contents(__DIR__ . '/tree_recycling/facts.json'), true);
+			if ($tr && date('Y-m-d') <= $tr['banner_until']) { ?>
+			<div id="tree-recycling-banner" style="background:#17432a;color:#ffffff;padding:14px 18px;margin:0 0 14px;border-radius:6px;text-align:center;font-size:18px;line-height:1.5;">
+				<a href="/tree_recycling/index.html" style="color:#f2c94c;"><strong>Sherwood Scout Christmas tree recycling</strong></a>
+				is <?php echo htmlspecialchars($tr['dates_short'] . ', ' . $tr['hours_casual']); ?>.
+				Home pickup or drop-off near <?php echo htmlspecialchars($tr['site_landmark']); ?>.
+				<a href="/tree_recycling/index.html#schedule-pickup" style="color:#ffffff;"><strong>Schedule a pickup</strong></a>
+			</div>
+			<?php } ?>
 			<div id="front-pic">
 				<img alt="Boy Scouts of America" id="front-image" src="images/smith_rocks.jpg" />
 				<img alt="Prepared for Life" id="front-image-bottom" src="images/Prepared_for_life.gif" />
